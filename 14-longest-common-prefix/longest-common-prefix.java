@@ -1,3 +1,5 @@
+//Observe Closely The Answer You Dont Have Find or Create You have To Find Correct Answer From String Like Triming The String
+
 class Solution {
     public String longestCommonPrefix(String[] strs) {
         int n = strs.length;
