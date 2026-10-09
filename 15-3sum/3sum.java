@@ -32,13 +32,9 @@ class Solution {
                     while(LP<RP && nums[RP] == nums[RP+1]){
                         RP--;
                     }
-                }
-
-                if((nums[current] + nums[LP] + nums[RP]) < 0){
+                }else if(sum < 0){
                     LP++;
-                }
-
-                if((nums[current] + nums[LP] + nums[RP]) > 0){
+                }else{
                     RP--;
                 }
 
