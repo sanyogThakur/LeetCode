@@ -28,3 +28,5 @@ class Solution {
         return new int[]{-1, -1};
     }
 }
+
+//We store indices in a 2D array because sorting nums directly changes the original indices of its elements. Since Two Sum requires returning the original indices, we store each number with its index so sorting doesn't lose that information.
