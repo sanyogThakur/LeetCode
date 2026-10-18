@@ -1,5 +1,6 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
+        
         if(nums.length == 1 && nums[0] == target){
             return new int[]{0, 0};
         }
@@ -21,10 +22,11 @@ class Solution {
                 start = mid+1;
             }
         }
+        
+        //Find Last postion
         start = 0;
         end = nums.length-1;
         int SP = Integer.MIN_VALUE;
-        //Find Last postion
         while(start <= end){
 
             int mid = (start+end)/2;
