@@ -11,7 +11,6 @@ class Solution {
             reverse = (reverse*10) + last;
             x/=10;
         }
-
         return reverse == original;
     }
 }
