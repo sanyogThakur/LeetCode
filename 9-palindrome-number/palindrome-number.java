@@ -12,9 +12,6 @@ class Solution {
             x/=10;
         }
 
-        if(original == reverse){
-            return true;
-        }
-        return false;
+        return reverse == original;
     }
 }
