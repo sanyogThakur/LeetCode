@@ -9,6 +9,7 @@ class Solution {
             actual_length--;
         }
 
+        //Now Checking Actual Length Of Last Word
         while(idx != 0 && s.charAt(idx-1) != ' '){
             idx--;
         }
