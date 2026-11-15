@@ -16,6 +16,8 @@
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
 
+        /* My Code
+
         // Storing Each Level Node's.
         Queue<TreeNode> q1 = new LinkedList<>();
 
@@ -54,5 +56,34 @@ class Solution {
             }
         }
         return arr;
+        */
+
+        List<List<Integer>> result = new ArrayList<>();
+        Queue<TreeNode> queue = new LinkedList<>();
+
+        if(root == null){
+            return result;
+        }
+
+        queue.add(root);
+
+        while(!queue.isEmpty()){
+            int limit = queue.size();
+            List<Integer> list = new ArrayList<Integer>();
+            for(int i=0;i<limit;i++){
+                TreeNode current = queue.remove();
+                list.add(current.val);
+                if(current.left != null){
+                    queue.add(current.left);
+                }
+                if(current.right != null){
+                    queue.add(current.right);
+                }
+            }
+
+            result.add(list);
+        }
+
+        return result;
     }
 }
