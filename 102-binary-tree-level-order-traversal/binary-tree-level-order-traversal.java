@@ -70,9 +70,11 @@ class Solution {
         while(!queue.isEmpty()){
             int limit = queue.size();
             List<Integer> list = new ArrayList<Integer>();
+
             for(int i=0;i<limit;i++){
                 TreeNode current = queue.remove();
                 list.add(current.val);
+                
                 if(current.left != null){
                     queue.add(current.left);
                 }
