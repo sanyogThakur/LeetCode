@@ -22,23 +22,27 @@ class Solution {
             return result;
         }
 
-        int flag = 0;
+        Boolean flag = false;
         dq.addLast(root);
 
         while(!dq.isEmpty()){
+
             int level_limit = dq.size();
             List<Integer> current_list = new ArrayList<>();
 
             for(int i=0;i<level_limit;i++){
                 
                 //Normal Flow
-                if(flag == 0){
+                if(flag == false){
                     TreeNode current = dq.removeFirst();
                     current_list.add(current.val);
 
+                    //left
                     if(current.left != null){
                         dq.addLast(current.left);
                     }
+
+                    //right
                     if(current.right != null){
                         dq.addLast(current.right);
                     }
@@ -48,21 +52,21 @@ class Solution {
                     TreeNode current = dq.removeLast();
                     current_list.add(current.val);
 
+                    //right
                     if(current.right != null){
                         dq.addFirst(current.right);
                     }
 
+                    //left
                     if(current.left != null){
                         dq.addFirst(current.left);
                     }
                 }
 
             }
-            if(flag == 0){
-                flag = 1;
-            }else{
-                flag = 0;
-            }
+            
+            flag = !flag;
+
             result.add(current_list);
         }
 
