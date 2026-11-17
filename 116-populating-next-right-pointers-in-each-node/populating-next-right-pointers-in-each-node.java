@@ -61,10 +61,18 @@ class Solution {
             return root;
         }
 
+        //The leftMost Variable acts has a pointer for LeftMost Node Because Joining of each level starts From LeftMost Node.
+        //LeftMost Variable Works in all levels. 
         Node leftMost = root;
         
         while(leftMost.left != null){
 
+            //Current Variable helps to joing Node on Same Level.
+
+            /*current = leftMost, in each iteration because LeftMost Variable Move To next Level Now 
+            For That Level we want joing all Node from Left To Right so setting current to leftMost*/
+            
+            /*LeftMost Moves in Down(Depth) and Current Goes Left To Right */
             Node current = leftMost;
 
             while(current != null){
