@@ -13,6 +13,7 @@
  *     }
  * }
  */
+
 class Solution {
     public static class info{
 
@@ -45,17 +46,19 @@ class Solution {
                 }
 
                 if(curr.left != null){
+                    //I'm checking curr.left node not curr because i want save parent node value also.
                     if(curr.left.val == key){
                         current_info.Parent_val = curr.val;
-                        current_info.depth = depth;
+                        current_info.depth = depth+1;
                         return current_info;
                     }
                 }
 
                 if(curr.right != null){
+                    //I'm checking curr.right node not curr because i want save parent node value also.
                     if(curr.right.val == key){
                         current_info.Parent_val = curr.val;
-                        current_info.depth = depth;
+                        current_info.depth = depth+1;
                         return current_info;
                     }
                 }
