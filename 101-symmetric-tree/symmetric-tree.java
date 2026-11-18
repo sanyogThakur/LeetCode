@@ -15,9 +15,6 @@
  */
 class Solution {
 
-    
-
-    public boolean isSymmetric(TreeNode root) {
     /*
         //Method 1
 
@@ -57,7 +54,9 @@ class Solution {
         }
         return true;
         */
-
+    
+    // Method-2
+    public boolean isSymmetric(TreeNode root) {
         return isMirror(root.left, root.right); 
     }
 
