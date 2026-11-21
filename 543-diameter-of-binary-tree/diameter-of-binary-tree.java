@@ -28,7 +28,9 @@ class Solution {
         //Right Height
         int right = Calculate_Diameter(root.right);
 
-        //current Node Diameter Calculate
+        /*current Node Diameter Calculate, Observe Question Never Ask Whether Diameter Pass From Left Subtree
+        Or Right Subtree we dont have to maintain Left & Right Subtree Biggest Diameter Calculation and root Diameter Calculation, Then Want Biggest Diameter from anywhere from Tree That's We Make Local Variable
+        (diameter)*/
         diameter = Math.max(diameter, (left+right));
 
         return Math.max(left, right)+1;
