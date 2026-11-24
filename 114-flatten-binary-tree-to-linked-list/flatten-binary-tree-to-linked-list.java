@@ -14,6 +14,8 @@
  * }
  */
 class Solution {
+
+    //Helper function to find Right Most Node From left Subtree
     public TreeNode find(TreeNode node){
         if(node.right == null){
             return node;
@@ -28,6 +30,7 @@ class Solution {
             return;
         }
 
+        //Checking Whether right subtree node's have left child.
         if(root.left != null){
             TreeNode rightMost = find(root.left);
 
