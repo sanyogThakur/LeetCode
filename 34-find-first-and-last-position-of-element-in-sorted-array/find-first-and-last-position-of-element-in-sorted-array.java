@@ -1,50 +1,45 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
-        
+        int[] ans = {-1, -1};
+
         if(nums.length == 1 && nums[0] == target){
             return new int[]{0, 0};
         }
+
+        //Find First Postion
+        int start = search(nums, target, true);
+        int end = search(nums, target, false);
+
+        ans[0] = start;
+        ans[1] = end;
+        
+        return ans;
+    }
+
+    int search(int[] nums, int target, Boolean StartPostion){
+        int ans = -1;
+
         int start = 0;
         int end = nums.length-1;
-        int FP = Integer.MAX_VALUE;
 
-        //Find First postion
-        while(start <= end){
+        while(start<=end){
 
             int mid = (start+end)/2;
 
-            if(nums[mid] == target){
-                FP = Math.min(FP,mid);
-                end = mid-1;
-            }else if(nums[mid] > target){
-                end = mid-1;
+            if(nums[mid] > target){
+                end = mid - 1;
+            }else if(nums[mid] < target){
+                start = mid + 1;
             }else{
-                start = mid+1;
-            }
-        }
-        
-        //Find Last postion
-        start = 0;
-        end = nums.length-1;
-        int SP = Integer.MIN_VALUE;
-        while(start <= end){
-
-            int mid = (start+end)/2;
-
-            if(nums[mid] == target){
-                SP = Math.max(FP,mid);
-                start = mid+1;
-            }else if(nums[mid] > target){
-                end = mid-1;
-            }else{
-                start = mid+1;
+                ans = mid;
+                if(StartPostion){
+                    end = mid - 1;
+                }else{
+                    start = mid + 1;
+                }
             }
         }
 
-        if(FP == Integer.MAX_VALUE || SP == Integer.MIN_VALUE){
-            return new int[]{-1,-1};
-        }
-
-        return new int[]{FP, SP};
+        return ans;
     }
 }
