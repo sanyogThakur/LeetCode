@@ -1,6 +1,5 @@
 class Solution {
     public char nextGreatestLetter(char[] letters, char target){
-        int Ans = 0;
         int Start = 0;
         int End = letters.length-1;
 
@@ -10,7 +9,6 @@ class Solution {
             if(letters[Mid] <= target){
                 Start = Mid + 1;
             }else{
-                Ans = Mid;
                 End = Mid - 1;
             }
             
@@ -19,6 +17,6 @@ class Solution {
         if(Start == letters.length){
             return letters[0];
         }
-        return letters[Ans];
+        return letters[Start];
     }
 }
