@@ -14,6 +14,7 @@ class Solution {
             
         }
 
+        //Special Case - When Element not found plus cant return start because its arr max length return arr[0].
         if(Start == letters.length){
             return letters[0];
         }
