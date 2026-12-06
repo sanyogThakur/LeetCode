@@ -8,8 +8,10 @@ class Solution {
             int mid = (start+end)/2;
 
             if(arr[mid] < arr[mid+1]){
+                //We Have Check Mid + 1 Element Also That Why Mid + 1
                 start = mid+1;
             }else{
+                //If First Condition is False That Means We Are on Decreasing Slop. 
                 end = mid;
             }
         }
