@@ -6,6 +6,7 @@ class Solution {
         int slow = square(n);
         int fast = square(square(n));
 
+        //if Test case is 1 or 10 edge case.
         if(fast == 1){
             return true;
         }
