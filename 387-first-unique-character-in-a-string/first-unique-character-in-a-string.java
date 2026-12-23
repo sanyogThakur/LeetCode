@@ -7,9 +7,9 @@ class Solution{
         for (int i = 0; i < s.length(); i++){
             char ch = s.charAt(i);
 
-            if (q.contains(ch)) {
+            if (map.containsKey(ch)) {
                 map.put(ch, map.get(ch) + 1);
-            } else {
+            }else{
                 q.add(ch);
                 map.put(ch, 1);
             }
