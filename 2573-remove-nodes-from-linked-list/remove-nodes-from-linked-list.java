@@ -9,6 +9,8 @@
  * }
  */
 class Solution {
+    //Method 1
+
     // public ListNode removeNodes(ListNode head) {
     //     if(head == null || head.next == null){
     //         return head;
@@ -43,6 +45,8 @@ class Solution {
     //     return Dummy.next;
     //}
 
+
+    //Method 2
     public static ListNode removeNodes(ListNode head){
         if(head == null || head.next == null){
             return head;
