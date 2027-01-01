@@ -21,7 +21,7 @@ class Solution {
             return new TreeNode(postorder[0]);
         }
 
-        // Stores value -> its position in inorder, so we can find the root quickly
+        // Stores its position in inorder, so we can find the root quickly
         HashMap<Integer, Integer> inmap = new HashMap<>();
 
         for(int i=0;i<inorder.length;i++){
@@ -49,17 +49,23 @@ class Solution {
         int leftPart = idx-1;    // where the left side ENDS in inorder
         int rightPart = idx+1;   // where the right side STARTS in inorder
 
-        // CHANGED (new line): number of nodes on the left side.
-        // We need this count to cut the postorder array.
+        // Why do we need leftSize?
+        // idx is the root's position in INORDER only, so we cannot use it to cut POSTORDER.
+        // What stays the same in both arrays is the NUMBER of nodes on the left side.
+        // So we count them from inorder: leftSize = idx - inStart.
+        //
+        // leftSize is a count, not an index. No loop is needed to find the index:
+        //   left part in postorder  : postStart            to  postStart + leftSize - 1
+        //   right part in postorder : postStart + leftSize to  postEnd - 1
+        //
+        // "-1" in the left part: postStart itself is already the first element.
+        // "-1" in the right part: postEnd is the root, so we skip it.
         int leftSize = idx - inStart;
 
-        // CHANGED: left side of postorder ends at postStart + leftSize - 1 (not leftPart).
-        // CHANGED: inmap is now passed to the call.
+        //This question was hard because of boundary cases. Please dry run boundary cases for both the left inorder, postorder, and right inorder and postorder.
         newNode.left = helper(inorder, inStart, leftPart, postorder, postStart, postStart + leftSize - 1, inmap);
 
-        // CHANGED: right side of postorder starts at postStart + leftSize (not leftPart+1).
-        // It ends at postEnd-1 because postEnd is the root.
-        // CHANGED: inmap is now passed to the call.
+        //This question was hard because of boundary cases. Please dry run boundary cases for both the left inorder, postorder, and right inorder and postorder.
         newNode.right = helper(inorder, rightPart, inEnd, postorder, postStart + leftSize, postEnd-1, inmap);
 
         return newNode;
