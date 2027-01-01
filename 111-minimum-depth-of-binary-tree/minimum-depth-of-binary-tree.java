@@ -14,7 +14,11 @@
  * }
  */
 class Solution{
+
+    //Use BFS (better approach) Visit the tree level by level. The first leaf you meet is the nearest one, so you can return its depth immediately.
+
     public int minCount = Integer.MAX_VALUE;
+
     public int minDepth(TreeNode root){
         if(root == null){
             return 0;
@@ -22,6 +26,8 @@ class Solution{
 
         helper(root, 0);
         int Ans = minCount;
+
+        //Here Reseting it because for other test case.
         minCount = Integer.MAX_VALUE;
         
         return Ans;
